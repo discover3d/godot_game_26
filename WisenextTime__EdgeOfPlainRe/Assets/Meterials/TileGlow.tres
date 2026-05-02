@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://bvvg3tt2b6npe"]
+
+[ext_resource type="Shader" path="res://Scripts/Shaders/TileLIght.gdshader" id="1_tallo"]
+[ext_resource type="Texture2D" uid="uid://dh4112m5vxryi" path="res://Assets/Textures/Tiles/LuminousGrass-Light.png" id="2_n528i"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_tallo")
+shader_parameter/LightColor = Color(0, 1, 1, 1)
+shader_parameter/LightTexture = ExtResource("2_n528i")

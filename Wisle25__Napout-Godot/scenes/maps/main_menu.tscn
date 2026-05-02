@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b24wjy3ejtfbc"]
+
+[node name="MainMenu" type="MainMenu"]
+
+[node name="PlayBtn" type="Button" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 278.0
+offset_top = 152.0
+offset_right = 488.0
+offset_bottom = 248.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(0.5, 0.5)
+text = "Play"
+
+[node name="QuitBtn" type="Button" parent="."]
+offset_left = 304.0
+offset_top = 432.0
+offset_right = 514.0
+offset_bottom = 520.0
+text = "Quit"

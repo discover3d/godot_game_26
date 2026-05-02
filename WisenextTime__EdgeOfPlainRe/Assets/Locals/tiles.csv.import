@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://u7vmv1rv51hv"
+
+[deps]
+
+files=["res://Assets/Locals/tiles.en.translation", "res://Assets/Locals/tiles.zh.translation"]
+
+source_file="res://Assets/Locals/tiles.csv"
+dest_files=["res://Assets/Locals/tiles.en.translation", "res://Assets/Locals/tiles.zh.translation"]
+
+[params]
+
+compress=true
+delimiter=0

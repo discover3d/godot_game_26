@@ -1,0 +1,52 @@
+[gd_scene load_steps=9 format=3 uid="uid://djn5e1107ccod"]
+
+[ext_resource type="PackedScene" uid="uid://n62qissiqlw" path="res://player/player.tscn" id="1_jswac"]
+[ext_resource type="Texture2D" uid="uid://cegmb0dwt6088" path="res://textures/road.jpg" id="1_m8ige"]
+[ext_resource type="Environment" uid="uid://4v1ifqp7aoo8" path="res://levels/outside_world_enviroment.tres" id="1_pr2h3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_18k4m"]
+albedo_texture = ExtResource("1_m8ige")
+uv1_scale = Vector3(3, 3, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hclqa"]
+material = SubResource("StandardMaterial3D_18k4m")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0am8f"]
+size = Vector3(1.00306, 1, 1.00085)
+
+[sub_resource type="BoxMesh" id="BoxMesh_enkvd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nkeng"]
+
+[node name="level_1" type="Node3D"]
+
+[node name="track1" type="StaticBody3D" parent="."]
+transform = Transform3D(15, 0, 0, 0, 1, 0, 0, 0, 100, -0.180206, 0.0351448, 0.00604439)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="track1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00221903, 0.00903273, 0.00431244)
+mesh = SubResource("BoxMesh_hclqa")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="track1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00274956, 0.015242, 0.00369558)
+shape = SubResource("BoxShape3D_0am8f")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49012e-08, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.053695, 50.9113)
+mesh = SubResource("BoxMesh_enkvd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000706043, 0.0581921, 50.9125)
+shape = SubResource("BoxShape3D_nkeng")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56228, -8.50455)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="DirectionalLight3D"]
+environment = ExtResource("1_pr2h3")
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("1_jswac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.41379, 0.572698, -44.9841)

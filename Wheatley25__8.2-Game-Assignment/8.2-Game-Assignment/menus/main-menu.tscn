@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3 uid="uid://iee6byst1e5k"]
+
+[ext_resource type="Script" path="res://menus/main-menu.gd" id="1_v72ac"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v72ac")
+
+[node name="menu-buttons" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -78.9999
+offset_top = 73.0
+offset_right = 115.0
+offset_bottom = 243.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.976917, 0.999935)
+
+[node name="start" type="Button" parent="menu-buttons"]
+layout_mode = 2
+text = "Start game"
+
+[node name="quit" type="Button" parent="menu-buttons"]
+layout_mode = 2
+text = "Quit"
+
+[connection signal="pressed" from="menu-buttons/start" to="." method="_on_start_pressed"]

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dvm26r5hvocs1"]
+
+[ext_resource type="PackedScene" uid="uid://cuxgvheb118l7" path="res://player/free_car_001.gltf" id="1_64mhj"]
+
+[node name="free_car_001" instance=ExtResource("1_64mhj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00994015, -0.0171652, 0.00184417)
+
+[node name="free number" parent="car body" index="2"]
+visible = false

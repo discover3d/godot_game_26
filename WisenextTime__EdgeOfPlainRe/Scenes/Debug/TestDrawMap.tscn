@@ -1,0 +1,288 @@
+[gd_scene load_steps=3 format=3 uid="uid://nsdkhxpn8c1a"]
+
+[ext_resource type="Script" path="res://Scripts/Debug/TestDrawMap.cs" id="1_wymm5"]
+
+[sub_resource type="GDScript" id="GDScript_qtsmh"]
+script/source = "extends VBoxContainer
+
+
+func OnRandomizeSeedPressed() -> void:
+	$Seed/Value.value = randi()
+
+
+func OnValue2ValueChanged(value: float) -> void:
+	$Frequency/Value1.text = \"%.4f\" % $Frequency/Value2.value
+
+
+func OnTemperatureMinValueChanged(value: float) -> void:
+	if (value > $Temperature/ValueMax.value):
+		$Temperature/ValueMin.value = $Temperature/ValueMax.value
+
+func OnTemperatureMaxValueChanged(value: float) -> void:
+	if (value < $Temperature/ValueMin.value):
+		$Temperature/ValueMax.value = $Temperature/ValueMin.value
+
+func OnHumidityMinValueChanged(value: float) -> void:
+	if (value > $Humidity/ValueMax.value):
+		$Humidity/ValueMin.value = $Humidity/ValueMax.value
+
+func OnHumidityMaxValueChanged(value: float) -> void:
+	if (value < $Humidity/ValueMin.value):
+		$Humidity/ValueMax.value = $Humidity/ValueMin.value
+
+func OnHeightMinValueChanged(value: float) -> void:
+	if (value > $Height/ValueMax.value):
+		$Height/ValueMin.value = $Height/ValueMax.value
+
+func OnHeightMacValueChanged(value: float) -> void:
+	if (value < $Height/ValueMin.value):
+		$Height/ValueMax.value = $Height/ValueMin.value
+"
+
+[node name="TestDrawMap" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wymm5")
+
+[node name="Preview" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 0
+expand_mode = 2
+
+[node name="Generators" type="TabContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -500.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+current_tab = 0
+
+[node name="Noise" type="Panel" parent="Generators"]
+layout_mode = 2
+tooltip_text = "Map generation based on Perlin Noise."
+metadata/_tab_index = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Generators/Noise"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Options" type="VBoxContainer" parent="Generators/Noise/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+script = SubResource("GDScript_qtsmh")
+
+[node name="Seed" type="HSplitContainer" parent="Generators/Noise/ScrollContainer/Options"]
+layout_mode = 2
+dragger_visibility = 1
+
+[node name="Name" type="Label" parent="Generators/Noise/ScrollContainer/Options/Seed"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Seed"
+
+[node name="Value" type="SpinBox" parent="Generators/Noise/ScrollContainer/Options/Seed"]
+layout_mode = 2
+allow_greater = true
+allow_lesser = true
+
+[node name="RandomizeSeed" type="Button" parent="Generators/Noise/ScrollContainer/Options"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Randomize seed"
+
+[node name="SizeName" type="Label" parent="Generators/Noise/ScrollContainer/Options"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Size"
+
+[node name="Size" type="HBoxContainer" parent="Generators/Noise/ScrollContainer/Options"]
+layout_mode = 2
+
+[node name="X" type="Label" parent="Generators/Noise/ScrollContainer/Options/Size"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "X:"
+
+[node name="ValueX" type="SpinBox" parent="Generators/Noise/ScrollContainer/Options/Size"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 10.0
+max_value = 1000.0
+value = 10.0
+rounded = true
+
+[node name="Y" type="Label" parent="Generators/Noise/ScrollContainer/Options/Size"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Y:"
+
+[node name="ValueY" type="SpinBox" parent="Generators/Noise/ScrollContainer/Options/Size"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 10.0
+max_value = 1000.0
+value = 10.0
+rounded = true
+
+[node name="FrequencyName" type="Label" parent="Generators/Noise/ScrollContainer/Options"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Frequency"
+
+[node name="Frequency" type="HSplitContainer" parent="Generators/Noise/ScrollContainer/Options"]
+layout_mode = 2
+dragger_visibility = 1
+
+[node name="Value1" type="Label" parent="Generators/Noise/ScrollContainer/Options/Frequency"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "0.005"
+
+[node name="Value2" type="HSlider" parent="Generators/Noise/ScrollContainer/Options/Frequency"]
+layout_mode = 2
+min_value = 0.001
+max_value = 1.0
+step = 0.0
+value = 0.005
+exp_edit = true
+
+[node name="TemperatureName" type="Label" parent="Generators/Noise/ScrollContainer/Options"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Temperature"
+
+[node name="Temperature" type="HBoxContainer" parent="Generators/Noise/ScrollContainer/Options"]
+layout_mode = 2
+
+[node name="Min" type="Label" parent="Generators/Noise/ScrollContainer/Options/Temperature"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Min "
+
+[node name="ValueMin" type="SpinBox" parent="Generators/Noise/ScrollContainer/Options/Temperature"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -10.0
+max_value = 10.0
+value = -10.0
+rounded = true
+
+[node name="Max" type="Label" parent="Generators/Noise/ScrollContainer/Options/Temperature"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Max "
+
+[node name="ValueMax" type="SpinBox" parent="Generators/Noise/ScrollContainer/Options/Temperature"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -10.0
+max_value = 10.0
+value = 10.0
+rounded = true
+
+[node name="HumidityName" type="Label" parent="Generators/Noise/ScrollContainer/Options"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Humidity"
+
+[node name="Humidity" type="HBoxContainer" parent="Generators/Noise/ScrollContainer/Options"]
+layout_mode = 2
+
+[node name="Min" type="Label" parent="Generators/Noise/ScrollContainer/Options/Humidity"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Min "
+
+[node name="ValueMin" type="SpinBox" parent="Generators/Noise/ScrollContainer/Options/Humidity"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -10.0
+max_value = 10.0
+value = -10.0
+rounded = true
+
+[node name="Max" type="Label" parent="Generators/Noise/ScrollContainer/Options/Humidity"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Max "
+
+[node name="ValueMax" type="SpinBox" parent="Generators/Noise/ScrollContainer/Options/Humidity"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -10.0
+max_value = 10.0
+value = 10.0
+rounded = true
+
+[node name="HeightName" type="Label" parent="Generators/Noise/ScrollContainer/Options"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Height"
+
+[node name="Height" type="HBoxContainer" parent="Generators/Noise/ScrollContainer/Options"]
+layout_mode = 2
+
+[node name="Min" type="Label" parent="Generators/Noise/ScrollContainer/Options/Height"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Min "
+
+[node name="ValueMin" type="SpinBox" parent="Generators/Noise/ScrollContainer/Options/Height"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -10.0
+max_value = 10.0
+value = -10.0
+rounded = true
+
+[node name="Max" type="Label" parent="Generators/Noise/ScrollContainer/Options/Height"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Max "
+
+[node name="ValueMax" type="SpinBox" parent="Generators/Noise/ScrollContainer/Options/Height"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -10.0
+max_value = 10.0
+value = 10.0
+rounded = true
+
+[node name="EnabledLava" type="CheckBox" parent="Generators/Noise/ScrollContainer/Options"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+button_pressed = true
+text = "Enable lava lake"
+
+[node name="EnabledLuminousGrass" type="CheckBox" parent="Generators/Noise/ScrollContainer/Options"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+button_pressed = true
+text = "Enable luminous grass"
+
+[node name="Start" type="Button" parent="Generators/Noise/ScrollContainer/Options"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Generate"
+
+[connection signal="pressed" from="Generators/Noise/ScrollContainer/Options/RandomizeSeed" to="Generators/Noise/ScrollContainer/Options" method="OnRandomizeSeedPressed"]
+[connection signal="value_changed" from="Generators/Noise/ScrollContainer/Options/Frequency/Value2" to="Generators/Noise/ScrollContainer/Options" method="OnValue2ValueChanged"]
+[connection signal="value_changed" from="Generators/Noise/ScrollContainer/Options/Temperature/ValueMin" to="Generators/Noise/ScrollContainer/Options" method="OnTemperatureMinValueChanged"]
+[connection signal="value_changed" from="Generators/Noise/ScrollContainer/Options/Temperature/ValueMax" to="Generators/Noise/ScrollContainer/Options" method="OnTemperatureMaxValueChanged"]
+[connection signal="value_changed" from="Generators/Noise/ScrollContainer/Options/Humidity/ValueMin" to="Generators/Noise/ScrollContainer/Options" method="OnHumidityMinValueChanged"]
+[connection signal="value_changed" from="Generators/Noise/ScrollContainer/Options/Humidity/ValueMax" to="Generators/Noise/ScrollContainer/Options" method="OnHumidityMaxValueChanged"]
+[connection signal="value_changed" from="Generators/Noise/ScrollContainer/Options/Height/ValueMin" to="Generators/Noise/ScrollContainer/Options" method="OnHeightMinValueChanged"]
+[connection signal="value_changed" from="Generators/Noise/ScrollContainer/Options/Height/ValueMax" to="Generators/Noise/ScrollContainer/Options" method="OnHeightMacValueChanged"]
+[connection signal="pressed" from="Generators/Noise/ScrollContainer/Options/Start" to="." method="StartGenNoiseMap"]

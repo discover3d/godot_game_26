@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://n62qissiqlw"]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_rpjon"]
+[ext_resource type="PackedScene" uid="uid://dvm26r5hvocs1" path="res://player/car.tscn" id="1_wyftf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a5x7r"]
+size = Vector3(1.9505, 2.10935, 3.668)
+
+[sub_resource type="PlaceholderMesh" id="PlaceholderMesh_nj4rl"]
+
+[node name="CharacterBody3D" type="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00290608, 0.00960159, 0.00262976)
+script = ExtResource("1_rpjon")
+
+[node name="free_car_001" parent="." instance=ExtResource("1_wyftf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0286262, 1.03718, -0.107405)
+shape = SubResource("BoxShape3D_a5x7r")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.61668, 0)
+mesh = SubResource("PlaceholderMesh_nj4rl")
+skeleton = NodePath("")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-0.999935, -0.00187821, 0.0112404, 0.000281562, 0.981953, 0.189127, -0.0113928, 0.189117, -0.981888, 0, 2.09597, -3.60554)

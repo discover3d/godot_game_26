@@ -1,0 +1,9 @@
+# Godot 4+ specific ignores
+.godot/
+/src/**/*.os
+/src/**/*.obj
+*.dblite
+godot-cpp/
+/bin/*.so
+/bin/*.dll
+/bin/*.exp
